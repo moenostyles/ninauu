@@ -122,21 +122,9 @@ export default function PackSummary({ items, savedPacks, onRemove, onClearAll, o
 
           {/* Total weight */}
           <div style={{ flex: 1, minWidth: 0 }}>
-            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-              <p style={{ fontSize: 'var(--text-cat)', color: 'var(--text-tertiary)', textTransform: 'uppercase', letterSpacing: '0.06em' }}>
-                Total Weight
-              </p>
-              {!isEmpty && (
-                <button
-                  onClick={onClearAll}
-                  style={{ fontSize: 'var(--text-cat)', color: 'var(--text-tertiary)', background: 'none', border: 'none', cursor: 'pointer', padding: 0, transition: 'color var(--transition)' }}
-                  onMouseEnter={e => (e.currentTarget.style.color = 'var(--text-primary)')}
-                  onMouseLeave={e => (e.currentTarget.style.color = 'var(--text-tertiary)')}
-                >
-                  Clear all
-                </button>
-              )}
-            </div>
+            <p style={{ fontSize: 'var(--text-cat)', color: 'var(--text-tertiary)', textTransform: 'uppercase', letterSpacing: '0.06em' }}>
+              Total Weight
+            </p>
             <p style={{ fontSize: '22px', fontWeight: 600, marginTop: '2px', lineHeight: 1, color: 'var(--text-primary)', fontFamily: 'var(--font-sans)', fontVariantNumeric: 'tabular-nums' }}>
               {fmtWeight(totalWeight)}
             </p>

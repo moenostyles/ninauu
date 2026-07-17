@@ -346,8 +346,9 @@ export default function Home() {
               </div>
             )}
 
-            {/* Sort */}
-            <div ref={sortMenuRef} style={{ position: 'relative', alignSelf: 'flex-start' }}>
+            {/* Sort + Clear all row */}
+            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
+            <div ref={sortMenuRef} style={{ position: 'relative' }}>
               <button
                 onClick={() => setShowSortMenu(p => !p)}
                 style={{
@@ -412,6 +413,17 @@ export default function Home() {
                   ))}
                 </div>
               )}
+            </div>
+            {packItems.length > 0 && (
+              <button
+                onClick={() => setPackItems([])}
+                style={{ fontSize: 'var(--text-cat)', color: 'var(--text-tertiary)', background: 'none', border: 'none', cursor: 'pointer', padding: 0, transition: 'color var(--transition)' }}
+                onMouseEnter={e => (e.currentTarget.style.color = 'var(--text-primary)')}
+                onMouseLeave={e => (e.currentTarget.style.color = 'var(--text-tertiary)')}
+              >
+                Clear all
+              </button>
+            )}
             </div>
           </div>
 
